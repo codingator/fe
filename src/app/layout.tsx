@@ -33,6 +33,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" suppressHydrationWarning>
+      <head>
+        {/* Google Identity Services */}
+        <script src="https://accounts.google.com/gsi/client" async defer></script>
+      </head>
       <body className={`${pretendard.variable} font-sans antialiased`}>
         <AppShell>{children}</AppShell>
       </body>
