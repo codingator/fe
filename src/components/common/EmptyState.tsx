@@ -1,6 +1,7 @@
 interface EmptyStateProps {
   icon?: string;
   message: string;
+  description?: string;
   actionLabel?: string;
   onAction?: () => void;
 }
@@ -8,6 +9,7 @@ interface EmptyStateProps {
 export function EmptyState({
   icon = "📝",
   message,
+  description,
   actionLabel,
   onAction,
 }: EmptyStateProps) {
@@ -15,6 +17,7 @@ export function EmptyState({
     <div className="flex flex-col items-center justify-center gap-3 py-16">
       <span className="text-4xl">{icon}</span>
       <p className="text-sm text-muted">{message}</p>
+      {description && <p className="text-xs text-muted/70">{description}</p>}
       {actionLabel && onAction && (
         <button
           onClick={onAction}
