@@ -1,6 +1,14 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { AppShell } from "@/components/layout/AppShell";
 import "./globals.css";
+
+const pretendard = localFont({
+  src: "./fonts/PretendardVariable.woff2",
+  display: "swap",
+  variable: "--font-pretendard",
+  weight: "45 920",
+});
 
 export const metadata: Metadata = {
   title: "다락 - 소중한 관계를 위한 기억 저장소",
@@ -25,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" suppressHydrationWarning>
-      <body className="font-sans antialiased">
+      <body className={`${pretendard.variable} font-sans antialiased`}>
         <AppShell>{children}</AppShell>
       </body>
     </html>
