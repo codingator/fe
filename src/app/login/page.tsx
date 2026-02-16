@@ -10,7 +10,7 @@ type Provider = "kakao" | "google" | "apple";
 
 const PROVIDERS: { id: Provider; label: string; bg: string; text: string; icon: string }[] = [
   { id: "kakao", label: "카카오로 계속하기", bg: "bg-[#FEE500]", text: "text-[#191919]", icon: "💬" },
-  { id: "google", label: "Google로 계속하기", bg: "bg-white border border-border", text: "text-foreground", icon: "G" },
+  { id: "google", label: "Google로 계속하기", bg: "bg-white border border-border", text: "text-black", icon: "G" },
   { id: "apple", label: "Apple로 계속하기", bg: "bg-black", text: "text-white", icon: "" },
 ];
 
@@ -54,7 +54,7 @@ export default function LoginPage() {
       </div>
 
       {/* 소셜 로그인 버튼 */}
-      <div className="w-full max-w-sm space-y-3 pb-8">
+      <div className="w-full min-w-[320px] max-w-sm space-y-3 pb-8">
         {PROVIDERS.map(({ id, label, bg, text, icon }) => (
           <button
             key={id}

@@ -1,5 +1,8 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPenToSquare } from "@fortawesome/free-solid-svg-icons";
+
 interface EmptyStateProps {
-  icon?: string;
+  icon?: React.ReactNode;
   message: string;
   description?: string;
   actionLabel?: string;
@@ -7,7 +10,7 @@ interface EmptyStateProps {
 }
 
 export function EmptyState({
-  icon = "📝",
+  icon = <FontAwesomeIcon icon={faPenToSquare} className="text-4xl text-gray-300" />,
   message,
   description,
   actionLabel,
@@ -15,7 +18,7 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center justify-center gap-3 py-16">
-      <span className="text-4xl">{icon}</span>
+      {typeof icon === "string" ? <span className="text-4xl">{icon}</span> : icon}
       <p className="text-sm text-muted">{message}</p>
       {description && <p className="text-xs text-muted/70">{description}</p>}
       {actionLabel && onAction && (

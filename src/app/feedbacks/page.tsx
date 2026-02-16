@@ -7,6 +7,8 @@ import { FeedbackCard } from "@/components/common/FeedbackCard";
 import { EmptyState } from "@/components/common/EmptyState";
 import api from "@/lib/api";
 import type { Feedback } from "@/types";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCommentDots } from "@fortawesome/free-solid-svg-icons";
 
 export default function FeedbacksPage() {
   const router = useRouter();
@@ -47,7 +49,7 @@ export default function FeedbacksPage() {
         </div>
       ) : feedbacks.length === 0 ? (
         <EmptyState
-          icon="💬"
+          icon={<FontAwesomeIcon icon={faCommentDots} className="text-4xl text-gray-300" />}
           message="피드백이 없습니다"
           actionLabel="피드백 작성하기"
           onAction={() => router.push("/feedbacks/new")}

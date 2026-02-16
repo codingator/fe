@@ -7,6 +7,8 @@ import { FeedCard } from "@/components/feed/FeedCard";
 import { EmptyState } from "@/components/common/EmptyState";
 import api from "@/lib/api";
 import type { Feed, SpaceMember } from "@/types";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPenToSquare } from "@fortawesome/free-solid-svg-icons";
 
 export default function MemberFeedPage() {
   const params = useParams();
@@ -68,7 +70,10 @@ export default function MemberFeedPage() {
       {/* Feeds */}
       <div className="mt-6">
         {feeds.length === 0 ? (
-          <EmptyState icon="📝" message="작성한 글이 없습니다" />
+          <EmptyState
+            icon={<FontAwesomeIcon icon={faPenToSquare} className="text-4xl text-gray-300" />}
+            message="작성한 글이 없습니다"
+          />
         ) : (
           <div className="space-y-3 px-4">
             {feeds.map((feed) => (

@@ -6,6 +6,8 @@ import { NoticeCard } from "@/components/common/NoticeCard";
 import { EmptyState } from "@/components/common/EmptyState";
 import api from "@/lib/api";
 import type { Notice, NoticeCategory } from "@/types";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faBullhorn } from "@fortawesome/free-solid-svg-icons";
 
 const TABS: { value: NoticeCategory | "ALL"; label: string }[] = [
   { value: "ALL", label: "전체" },
@@ -60,7 +62,10 @@ export default function NoticesPage() {
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-border border-t-primary" />
         </div>
       ) : notices.length === 0 ? (
-        <EmptyState icon="📢" message="공지사항이 없습니다" />
+        <EmptyState
+          icon={<FontAwesomeIcon icon={faBullhorn} className="text-4xl text-gray-300" />}
+          message="공지사항이 없습니다"
+        />
       ) : (
         <div className="divide-y divide-border">
           {notices.map((notice) => (

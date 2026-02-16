@@ -5,6 +5,8 @@ import { TopBar } from "@/components/layout/TopBar";
 import api from "@/lib/api";
 import type { Notification } from "@/types";
 import { EmptyState } from "@/components/common/EmptyState";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faBell } from "@fortawesome/free-solid-svg-icons";
 
 export default function NotificationsPage() {
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -43,7 +45,10 @@ export default function NotificationsPage() {
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-border border-t-primary" />
         </div>
       ) : notifications.length === 0 ? (
-        <EmptyState icon="🔔" message="알림이 없습니다" />
+        <EmptyState
+          icon={<FontAwesomeIcon icon={faBell} className="text-4xl text-gray-300" />}
+          message="알림이 없습니다"
+        />
       ) : (
         <div className="divide-y divide-border">
           {notifications.map((notification) => (

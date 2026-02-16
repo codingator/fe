@@ -1,0 +1,7 @@
+<svg width="160" height="48" viewBox="0 0 160 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="4" width="40" height="40" rx="12" stroke="#FF8A80" stroke-width="4" stroke-linecap="round"/>
+    <path d="M16 14H32" stroke="#FF8A80" stroke-width="3" stroke-linecap="round"/>
+    <path d="M16 34H32" stroke="#FF8A80" stroke-width="3" stroke-linecap="round"/>
+    <text x="24" y="29" text-anchor="middle" dominant-baseline="middle" font-family="Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif" font-weight="700" font-size="18" fill="#FF8A80">D</text>
+    <text x="56" y="31" font-family="Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif" font-weight="700" font-size="20" fill="#FF8A80" letter-spacing="-0.02em">DARAK</text>
+</svg>
