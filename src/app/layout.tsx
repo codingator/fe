@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: "다락 - 소중한 관계를 위한 기억 저장소",
   description: "소중한 관계를 위한 아늑한 기억 저장소",
   icons: {
-    icon: "/favicon.ico",
+    icon: "/assets/branding/favicon.svg",
   },
 };
 

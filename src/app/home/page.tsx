@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { TopBar } from "@/components/layout/TopBar";
 import { BottomNav } from "@/components/layout/BottomNav";
@@ -70,7 +71,16 @@ export default function HomePage() {
   return (
     <div className="min-h-dvh bg-background pb-20">
       <TopBar
-        title={currentSpace?.name || "다락"}
+        title={currentSpace?.name || (
+          <Image
+            src="/assets/branding/logo-horizontal.svg"
+            alt="다락"
+            width={107}
+            height={32}
+            className="object-contain"
+            priority
+          />
+        )}
         onTitleClick={() => setShowSpaceSheet(true)}
         rightContent={
           <div className="flex items-center gap-1">

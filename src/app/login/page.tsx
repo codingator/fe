@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { useAuthStore } from "@/stores/auth";
 import { useSpaceStore } from "@/stores/space";
 import { useUiStore } from "@/stores/ui";
@@ -46,10 +47,15 @@ export default function LoginPage() {
     <div className="flex min-h-dvh flex-col items-center justify-between bg-background px-6 py-16">
       {/* 브랜드 영역 */}
       <div className="flex flex-1 flex-col items-center justify-center gap-3">
-        <div className="flex h-24 w-24 items-center justify-center rounded-3xl bg-primary">
-          <span className="text-5xl font-bold text-primary-foreground">D</span>
+        <div className="relative h-48 w-40">
+          <Image
+            src="/assets/branding/logo-vertical.svg"
+            alt="다락"
+            fill
+            className="object-contain"
+            priority
+          />
         </div>
-        <h1 className="text-3xl font-bold text-foreground">다락</h1>
         <p className="text-sm text-muted">소중한 관계를 위한 기억 저장소</p>
       </div>
 

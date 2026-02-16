@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 
 interface TopBarProps {
-  title?: string;
+  title?: React.ReactNode;
   showBack?: boolean;
   rightContent?: React.ReactNode;
   onTitleClick?: () => void;
@@ -41,12 +41,18 @@ export function TopBar({
           </button>
         )}
         {title && (
-          <h1
-            className={`text-lg font-bold text-foreground ${onTitleClick ? "cursor-pointer" : ""}`}
-            onClick={onTitleClick}
-          >
-            {title}
-          </h1>
+          typeof title === "string" ? (
+            <h1
+              className={`text-lg font-bold text-foreground ${onTitleClick ? "cursor-pointer" : ""}`}
+              onClick={onTitleClick}
+            >
+              {title}
+            </h1>
+          ) : (
+            <div onClick={onTitleClick} className={onTitleClick ? "cursor-pointer" : ""}>
+              {title}
+            </div>
+          )
         )}
       </div>
       {rightContent && <div className="flex items-center gap-1">{rightContent}</div>}
