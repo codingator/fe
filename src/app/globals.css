@@ -1,26 +1,171 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
 @import "tailwindcss";
 
+/* ===== Light Mode (Default) ===== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FAFAF9;
+  --foreground: #292524;
+  --muted: #78716C;
+  --border: #D6D3D1;
+  --input: #E7E5E4;
+  --ring: #FF8A80;
+
+  --primary: #FF8A80;
+  --primary-foreground: #FFFFFF;
+  --secondary: #0D9488;
+  --secondary-foreground: #FFFFFF;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+
+  --success: #10B981;
+  --warning: #F59E0B;
+  --info: #3B82F6;
+
+  --card: #FFFFFF;
+  --card-foreground: #292524;
+  --popover: #FFFFFF;
+  --popover-foreground: #292524;
+
+  --accent: #FFF1F0;
+  --accent-foreground: #292524;
+
+  --radius: 12px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ===== Dark Mode ===== */
+[data-theme="dark"] {
+  --background: #1C1917;
+  --foreground: #F5F5F4;
+  --muted: #A8A29E;
+  --border: #44403C;
+  --input: #292524;
+  --ring: #FF8A80;
+
+  --primary: #FF8A80;
+  --primary-foreground: #1C1917;
+  --secondary: #2DD4BF;
+  --secondary-foreground: #1C1917;
+  --destructive: #F87171;
+  --destructive-foreground: #1C1917;
+
+  --success: #34D399;
+  --warning: #FBBF24;
+  --info: #60A5FA;
+
+  --card: #292524;
+  --card-foreground: #F5F5F4;
+  --popover: #292524;
+  --popover-foreground: #F5F5F4;
+
+  --accent: #44403C;
+  --accent-foreground: #F5F5F4;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    --background: #1C1917;
+    --foreground: #F5F5F4;
+    --muted: #A8A29E;
+    --border: #44403C;
+    --input: #292524;
+    --ring: #FF8A80;
+
+    --primary: #FF8A80;
+    --primary-foreground: #1C1917;
+    --secondary: #2DD4BF;
+    --secondary-foreground: #1C1917;
+    --destructive: #F87171;
+    --destructive-foreground: #1C1917;
+
+    --success: #34D399;
+    --warning: #FBBF24;
+    --info: #60A5FA;
+
+    --card: #292524;
+    --card-foreground: #F5F5F4;
+    --popover: #292524;
+    --popover-foreground: #F5F5F4;
+
+    --accent: #44403C;
+    --accent-foreground: #F5F5F4;
   }
 }
 
+/* ===== Tailwind Theme Tokens ===== */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.15);
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  --z-dropdown: 50;
+  --z-sticky: 100;
+  --z-modal: 200;
+  --z-toast: 300;
+}
+
+/* ===== Base Styles ===== */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: var(--radius-full);
+}
+
+/* ===== Safe Area (Mobile) ===== */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
 }
