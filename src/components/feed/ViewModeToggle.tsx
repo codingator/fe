@@ -1,7 +1,6 @@
 "use client";
 
 import { useFeedStore } from "@/stores/feed";
-import type { FeedViewMode } from "@/types";
 
 export function ViewModeToggle() {
   const viewMode = useFeedStore((s) => s.viewMode);

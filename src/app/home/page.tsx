@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { TopBar } from "@/components/layout/TopBar";
 import { BottomNav } from "@/components/layout/BottomNav";
@@ -25,53 +25,42 @@ export default function HomePage() {
   const fetchFeeds = useFeedStore((s) => s.fetchFeeds);
   const pinnedFeeds = useFeedStore((s) => s.pinnedFeeds);
   const viewMode = useFeedStore((s) => s.viewMode);
-  const resetFeed = useFeedStore((s) => s.reset);
-
   const [schedules, setSchedules] = useState<Schedule[]>([]);
   const [urgentNotice, setUrgentNotice] = useState<{ id: number; title: string } | null>(null);
   const [showSpaceSheet, setShowSpaceSheet] = useState(false);
 
   const currentSpace = spaces.find((s) => s.id === currentSpaceId);
 
-  const loadData = useCallback(async () => {
+  useEffect(() => {
+    fetchSpaces();
+  }, [fetchSpaces]);
+
+  useEffect(() => {
     if (!currentSpaceId) return;
+    let cancelled = false;
 
-    // Fetch feeds
-    fetchFeeds(currentSpaceId);
+    fetchFeeds(currentSpaceId, true);
 
-    // Fetch schedules (current week)
     const now = new Date();
     const weekStart = new Date(now);
     weekStart.setDate(now.getDate() - now.getDay());
     const weekEnd = new Date(weekStart);
     weekEnd.setDate(weekStart.getDate() + 6);
 
-    try {
-      const data = await getSchedules(
-        currentSpaceId,
-        weekStart.toISOString().split("T")[0],
-        weekEnd.toISOString().split("T")[0]
-      );
-      setSchedules(data);
-    } catch {
-      /* ignore */
-    }
+    getSchedules(
+      currentSpaceId,
+      weekStart.toISOString().split("T")[0],
+      weekEnd.toISOString().split("T")[0]
+    ).then((data) => {
+      if (!cancelled) setSchedules(data);
+    }).catch(() => {});
 
-    // Fetch urgent notice
-    const notice = await getUrgentNotice();
-    setUrgentNotice(notice);
+    getUrgentNotice().then((notice) => {
+      if (!cancelled) setUrgentNotice(notice);
+    });
+
+    return () => { cancelled = true; };
   }, [currentSpaceId, fetchFeeds]);
-
-  useEffect(() => {
-    fetchSpaces();
-  }, [fetchSpaces]);
-
-  useEffect(() => {
-    if (currentSpaceId) {
-      resetFeed();
-      loadData();
-    }
-  }, [currentSpaceId, loadData, resetFeed]);
 
   const handleSpaceSelect = (spaceId: number) => {
     selectSpace(spaceId);
