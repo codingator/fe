@@ -10,7 +10,7 @@ import type { Feed, SpaceMember } from "@/types";
 
 export default function MemberFeedPage() {
   const params = useParams();
-  const spaceId = Number(params.spaceId);
+  const spaceId = Number(params.id);
   const userId = Number(params.userId);
 
   const [member, setMember] = useState<SpaceMember | null>(null);
