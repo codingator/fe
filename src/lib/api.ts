@@ -47,6 +47,14 @@ api.interceptors.response.use(
       _retry?: boolean;
     };
 
+    // 429 Rate Limit: Retry-After 헤더를 존중하여 자동 재시도
+    if (error.response?.status === 429 && !originalRequest._retry) {
+      originalRequest._retry = true;
+      const retryAfter = Number(error.response.headers["retry-after"]) || 5;
+      await new Promise((r) => setTimeout(r, retryAfter * 1000));
+      return api(originalRequest);
+    }
+
     if (error.response?.status === 401 && !originalRequest._retry) {
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
